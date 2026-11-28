@@ -31,6 +31,7 @@ namespace BattlefieldCSharp
             tlpRoot = new System.Windows.Forms.TableLayoutPanel();
             teamPlayer = new BattlefieldCSharp.Controls.TeamPanel();
             teamEnemy = new BattlefieldCSharp.Controls.TeamPanel();
+            initiativeBar = new BattlefieldCSharp.Controls.InitiativeBar();
             tlpRoot.SuspendLayout();
             SuspendLayout();
             //
@@ -41,13 +42,16 @@ namespace BattlefieldCSharp
             tlpRoot.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 35F));
             tlpRoot.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 35F));
             tlpRoot.Controls.Add(teamPlayer, 0, 0);
-            tlpRoot.Controls.Add(teamEnemy, 2, 0);
+            tlpRoot.Controls.Add(teamEnemy, 1, 0);
+            tlpRoot.Controls.Add(initiativeBar, 0, 1);
+            tlpRoot.SetColumnSpan(initiativeBar, 2);
             tlpRoot.Dock = System.Windows.Forms.DockStyle.Fill;
             tlpRoot.Location = new System.Drawing.Point(0, 0);
             tlpRoot.Name = "tlpRoot";
             tlpRoot.Padding = new System.Windows.Forms.Padding(18);
-            tlpRoot.RowCount = 1;
+            tlpRoot.RowCount = 2;
             tlpRoot.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            tlpRoot.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
             tlpRoot.Size = new System.Drawing.Size(800, 600);
             tlpRoot.TabIndex = 0;
             //
@@ -66,6 +70,15 @@ namespace BattlefieldCSharp
             teamEnemy.Name = "teamEnemy";
             teamEnemy.TabIndex = 2;
             teamEnemy.Title = "ENEMY TEAM";
+            //
+            // initiativeBar
+            //
+            initiativeBar.AccentColor = System.Drawing.Color.FromArgb(214, 180, 90);
+            initiativeBar.Dock = System.Windows.Forms.DockStyle.Fill;
+            initiativeBar.Margin = new System.Windows.Forms.Padding(8, 14, 8, 0);
+            initiativeBar.Name = "initiativeBar";
+            initiativeBar.TabIndex = 3;
+            initiativeBar.Title = "INITIATIVE";
             //
             // MainForm
             //
@@ -89,5 +102,6 @@ namespace BattlefieldCSharp
         private System.Windows.Forms.TableLayoutPanel tlpRoot;
         private BattlefieldCSharp.Controls.TeamPanel teamPlayer;
         private BattlefieldCSharp.Controls.TeamPanel teamEnemy;
+        private BattlefieldCSharp.Controls.InitiativeBar initiativeBar;
     }
 }

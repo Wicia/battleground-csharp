@@ -13,6 +13,7 @@ public partial class MainForm : Form
     public MainForm()
     {
         InitializeComponent();
+        initiativeBar.EndTurnRequested += InitiativeBar_EndTurnRequested;
         LoadSampleUnits();
     }
 
@@ -27,9 +28,19 @@ public partial class MainForm : Form
 
         teamPlayer.AddUnit(player1);
         teamEnemy.AddUnit(player2);
+
+        // Kolejka inicjatywy pod planszą – na razie po prostu w kolejności dodania.
+        initiativeBar.SetOrder(new[] { player1, player2 });
+
         await Task.Delay(2000);
 
         player2.TakeDamage(30);
 
+    }
+
+    // Klepsydra: koniec tury = następna jednostka w kolejce dostaje podświetlenie.
+    private void InitiativeBar_EndTurnRequested(object? sender, EventArgs e)
+    {
+        initiativeBar.Advance();
     }
 }
